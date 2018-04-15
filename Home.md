@@ -19,9 +19,9 @@ The  below points are some day to day activity  which have to follow in mkicrose
 
 There is no way to talk about DevOps without talking about Continuous Delivery (CD). Without it, we could not even talk about DevOps culture. In Continuous Delivery, one of the foundations is Continuous Testing, where we must test all the stages of our development (pipeline) with an initial recommendation applied to unit tests and automated acceptance.
 Continuous Delivery enables joint roles between Development, QA, and Operations. An example of evidence-focused collaboration for these roles is:
-Development + QA: Build, Deploy and Test automation at various levels
-QA + Operations: Test Automation and Continuous Feedback through test executions, as well as sanity test executions
-Operations + Development: Automated provisioning of machines/containers required for testing at any level.
+* Development + QA: Build, Deploy and Test automation at various levels
+* QA + Operations: Test Automation and Continuous Feedback through test executions, as well as sanity test executions
+* Operations + Development: Automated provisioning of machines/containers required for testing at any level.
 
 
 2. Functional and automation test case(cucumber test case for api) enabled on CI/CD pipeline.
