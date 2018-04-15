@@ -9,34 +9,52 @@ In order to transfer funds between account , i have created mapping in controlle
 
 2. value is the amount/cash 
 
-## Production Readiness Things for microservices application:
- Production Readiness Things:--->
+Production Readiness Things:--->
 The  below points are some day to day activity  which have to follow in mkicroservive world, these are the cultural practices which create strong and reliable system. 
 
-1. Automated CI/CD pipeline
+1. Automated CI/CD pipeline  & DevOps culture
      each and every day developers given multiple changes and that changes get push to git repositoery so every build hase to be get triggered in respective environment (devqa,l&p,prepod,uat,prod) as well , The automated CI/CD pipeline have major role for this activity.The automated build pipeline gives us flexibility to push the chnges frequntally  and you will get result frequentally whether your build is breaking or not , if something goes wrong the notifaction needs to be send to respective team member and broken build should get fixed quickly.That way we can do development fast and then we can deliever feature in production very fast.
 
-2. automation test case(cucumber test case for api) enabled on CI/CD pipeline.
+
+
+There is no way to talk about DevOps without talking about Continuous Delivery (CD). Without it, we could not even talk about DevOps culture. In Continuous Delivery, one of the foundations is Continuous Testing, where we must test all the stages of our development (pipeline) with an initial recommendation applied to unit tests and automated acceptance.
+Continuous Delivery enables joint roles between Development, QA, and Operations. An example of evidence-focused collaboration for these roles is:
+Development + QA: Build, Deploy and Test automation at various levels
+QA + Operations: Test Automation and Continuous Feedback through test executions, as well as sanity test executions
+Operations + Development: Automated provisioning of machines/containers required for testing at any level.
+
+
+2. Functional and automation test case(cucumber test case for api) enabled on CI/CD pipeline.
+
+Functional testing of a microservice guarantees the quality of the intended requirement. However, a best-in-class application undergoes functional, performance and security tests.
+
+The api automation using cucumber is an extension of finctional testing.
 The api automation have visibility to your feature, the cucumber features file have multiplke snarios and each snarios have stef definition and that have some meaning for your business use cases if your smoke test(cucumber test case ) get failed means some business logic has got changed or broken and need to review that things again and based on that either you have to fix the cucumber test cases if business requirement has changed or code needs to be changed  if existing business use case has broken. The beauty of this api automation is the feature file is understable by your business team as well.just we can send the cucumber reports that is very nice in terms of grap and aggregated view.
 
 3. load/performance/scalability/stabiity script should  be enabled in CI/CD peline
+  Each microservice needs to be thoroughly performance tested and validated to determine the application stability and elasticity. This ensures the microservice can handle a high amount of event traffic and the application can qualify as a best-in-class product.
 
 4. Tracibility metrics should get enabled with springboot or Zepkin
 
 5. desired logging enabledment(enabled in splunk or ELK)
 
 6.monitoring tool enabled to monitor applications behaviour.
+     Amazon CloudWatch is a monitoring service for AWS cloud resources and the applications that run-on AWS.
 
 7. Casgcade failure handling using CircuitBreaker Pattern (using netflix hystrix library)
 
 8. Mature devops team
 
-Production Reeadiness Standaers:
-
-Stability
-reliability
-scalability
-fault-tolerance
-performance
-monitoring
-documentation
+**Production Reeadiness Standaers:
+ Stability
+ reliability
+ scalability
+ fault-tolerance
+ 
+PERFORMANCE :-->
+in a microservices-based architecture, there is a need to performance test all the individual components of an application — the microservice, API, database, web application and also the application as a whole. The performance tests of these individual components lay the foundation for the overall application performance.
+Tools:
+JMeter — A java application designed to load test functional behavior and measure performance of an application under test.
+We can run jmeter script on l&p environment under CI/CD pipeline
+Scope:
+Performance testing encompass wide variety of tests. It includes, but not limited to load test, stress test etc. However, in this example, we will perform a load test for a fixed duration of time to understand the throughput (i.e. messages processed by) of a microservice.
