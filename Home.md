@@ -12,16 +12,16 @@ In order to transfer funds between account , i have created mapping in controlle
 Production Readiness Things:--->
 The  below points are some day to day activity  which have to follow in mkicroservive world, these are the cultural practices which create strong and reliable system. 
 
-1. Automated CI/CD pipeline  & DevOps culture
-     each and every day developers given multiple changes and that changes get push to git repositoery so every build hase to be get triggered in respective environment (devqa,l&p,prepod,uat,prod) as well , The automated CI/CD pipeline have major role for this activity.The automated build pipeline gives us flexibility to push the chnges frequntally  and you will get result frequentally whether your build is breaking or not , if something goes wrong the notifaction needs to be send to respective team member and broken build should get fixed quickly.That way we can do development fast and then we can deliever feature in production very fast.
+* 1. Automated CI/CD pipeline  & DevOps culture
+*      each and every day developers given multiple changes and that changes get push to git repositoery so every build hase to be get triggered in respective environment (devqa,l&p,prepod,uat,prod) as well , The automated CI/CD pipeline have major role for this activity.The automated build pipeline gives us flexibility to push the chnges frequntally  and you will get result frequentally whether your build is breaking or not , if something goes wrong the notifaction needs to be send to respective team member and broken build should get fixed quickly.That way we can do development fast and then we can deliever feature in production very fast.
 
 
 
-There is no way to talk about DevOps without talking about Continuous Delivery (CD). Without it, we could not even talk about DevOps culture. In Continuous Delivery, one of the foundations is Continuous Testing, where we must test all the stages of our development (pipeline) with an initial recommendation applied to unit tests and automated acceptance.
-Continuous Delivery enables joint roles between Development, QA, and Operations. An example of evidence-focused collaboration for these roles is:
-* Development + QA: Build, Deploy and Test automation at various levels
-* QA + Operations: Test Automation and Continuous Feedback through test executions, as well as sanity test executions
-* Operations + Development: Automated provisioning of machines/containers required for testing at any level.
+* There is no way to talk about DevOps without talking about Continuous Delivery (CD). Without it, we could not even talk about DevOps culture. In Continuous Delivery, one of the foundations is Continuous Testing, where we must test all the stages of our development (pipeline) with an initial recommendation applied to unit tests and automated acceptance.
+* Continuous Delivery enables joint roles between Development, QA, and Operations. An example of evidence-focused collaboration for these roles is:
+* * Development + QA: Build, Deploy and Test automation at various levels
+* * QA + Operations: Test Automation and Continuous Feedback through test executions, as well as sanity test executions
+* * Operations + Development: Automated provisioning of machines/containers required for testing at any level.
 
 
 2. Functional and automation test case(cucumber test case for api) enabled on CI/CD pipeline.
