@@ -10,31 +10,33 @@ In order to transfer funds between account , i have created mapping in controlle
 2. value is the amount/cash 
 
 ## Production Readiness Things for microservices application:
-  1. spring boot actuator
+ Production Readiness Things:--->
+The  below points are some day to day activity  which have to follow in mkicroservive world, these are the cultural practices which create strong and reliable system. 
 
-In the quest for giving you production readiness, Spring created Actuator. For a truly production ready application you need to be able to look into the application beyond whatever user faced interface your application is serving.
-One of those things are health checks, which are pretty easy to create yourself.
+1. Automated CI/CD pipeline
+     each and every day developers given multiple changes and that changes get push to git repositoery so every build hase to be get triggered in respective environment (devqa,l&p,prepod,uat,prod) as well , The automated CI/CD pipeline have major role for this activity.The automated build pipeline gives us flexibility to push the chnges frequntally  and you will get result frequentally whether your build is breaking or not , if something goes wrong the notifaction needs to be send to respective team member and broken build should get fixed quickly.That way we can do development fast and then we can deliever feature in production very fast.
 
+2. automation test case(cucumber test case for api) enabled on CI/CD pipeline.
+The api automation have visibility to your feature, the cucumber features file have multiplke snarios and each snarios have stef definition and that have some meaning for your business use cases if your smoke test(cucumber test case ) get failed means some business logic has got changed or broken and need to review that things again and based on that either you have to fix the cucumber test cases if business requirement has changed or code needs to be changed  if existing business use case has broken. The beauty of this api automation is the feature file is understable by your business team as well.just we can send the cucumber reports that is very nice in terms of grap and aggregated view.
 
-  static void checkApplicationHealth(ConfigurableApplicationContext applicationContext) {
-   
-    ConfigurableEnvironment env = applicationContext.getEnvironment();
-    ThreadContext.put("ACTIVE_PROFILE", env.getProperty("spring.profiles.active", "dev"));
-    ThreadContext.put("APP_VERSION", env.getProperty("application.build.version", "0.0.0-default"));
-   
- // check if system health is UP, otherwise shutdown
+3. load/performance/scalability/stabiity script should  be enabled in CI/CD peline
 
-    LOGGER.info(STARTUP_HEALTH_CHECK);
-    Health systemHealth = applicationContext.getBean(HealthEndpoint.class).health();
-    if (Status.DOWN.equals(systemHealth.getStatus())) {
-      ThreadContext.put("ERROR_DETAILS", systemHealth.toString());
-      LOGGER.error(STARTUP_HEALTH_DOWN);
-      ThreadContext.remove("ERROR_DETAILS");
-      applicationContext.close();
-      return;
-    }
-    LOGGER.info(STARTUP_HEALTH_UP);
-    ThreadContext.clearAll();
-  }
+4. Tracibility metrics should get enabled with springboot or Zepkin
 
+5. desired logging enabledment(enabled in splunk or ELK)
 
+6.monitoring tool enabled to monitor applications behaviour.
+
+7. Casgcade failure handling using CircuitBreaker Pattern (using netflix hystrix library)
+
+8. Mature devops team
+
+Production Reeadiness Standaers:
+
+Stability
+reliability
+scalability
+fault-tolerance
+performance
+monitoring
+documentation
