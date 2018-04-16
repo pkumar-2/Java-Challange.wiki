@@ -1,5 +1,23 @@
 Welcome to the Java-Challange wiki!
 
+  @Test
+    public void balanceTrfTestt() throws Exception {
+        String custOneAccId = "Id-" + System.currentTimeMillis();
+        Account account = new Account(custOneAccId, new BigDecimal("123.45"));
+        this.accountsService.createAccount(account);
+
+
+        String custTwoAccId = "Id-" + System.currentTimeMillis();
+        Account account1 = new Account(custTwoAccId, new BigDecimal("123.45"));
+        this.accountsService.createAccount(account1);
+
+        this.mockMvc.perform(get("/v1/accounts/" +  custOneAccId+"/"+custTwoAccId+"/"+"10.5"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(
+                        containsString("Your transaction has been done, please find transaction number")
+                ));
+    }
+
 In order to transfer funds between account , i have created mapping in controller "AccountsController" i.e
 /v1/accounts/{fromAccId}/{toAccId}/{value}
 
