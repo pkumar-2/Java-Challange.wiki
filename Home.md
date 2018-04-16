@@ -9,8 +9,8 @@ In order to transfer funds between account , i have created mapping in controlle
 
 2. value is the amount/cash 
 
-# Production Readiness Things
-  > The  below points are some day to day activity  which have to follow in mkicroservive world, these are the cultural practices which create strong and reliable system. 
+# Production Readiness Activities
+  > The  below points are some day to day activity  which have to follow in microservice world, these are the cultural practices which create strong and reliable system. 
  1. Automated CI/CD pipeline  & DevOps culture
      * each and every day developers given multiple changes and that changes get push to git repositoery so every build hase to be get triggered in respective environment (devqa,l&p,prepod,uat,prod) as well , The automated CI/CD pipeline have major role for this activity.The automated build pipeline gives us flexibility to push the chnges frequntally  and you will get result frequentally whether your build is breaking or not , if something goes wrong the notifaction needs to be send to respective team member and broken build should get fixed quickly.That way we can do development fast and then we can deliever feature in production very fast.
      * There is no way to talk about DevOps without talking about Continuous Delivery (CD). Without it, we could not even talk about DevOps culture. In Continuous Delivery, one of the foundations is Continuous Testing, where we must test all the stages of our development (pipeline) with an initial recommendation applied to unit tests and automated acceptance.
@@ -31,5 +31,23 @@ The api automation have visibility to your feature, the cucumber features file h
  5. desired logging enabledment(enabled in splunk or ELK)
  6. monitoring tool enabled to monitor applications behaviour
      * Amazon CloudWatch is a monitoring service for AWS cloud resources and the applications that run-on AWS.
+
+# Production Readiness Standaers:
+ 1. Scalability
+ 2. Reliability,Stability,fault-tolerance,Cascade failure preventions
+     * Netflix’s Hystrix library provides an implementation of the Circuit Breaker pattern: when we apply a circuit breaker to a method, Hystrix watches for failing calls to that method, and if failures build up to a threshold, Hystrix opens the circuit so that subsequent calls automatically fail. While the circuit is open, Hystrix redirects calls to the method, and they’re passed on to our specified fallback method.
+
+     *  Spring Cloud Netflix Hystrix looks for any method annotated with the @HystrixCommand annotation, and wraps that method in a proxy connected to a circuit breaker so that Hystrix can monitor it. 
+
+     *  Fault Tolerance is a Requirement, Not a Feature
+
+     * The Netflix API receives more than 1 billion incoming calls per day which in turn fans out to several billion outgoing calls (averaging a ratio of 1:6) to dozens of underlying subsystems with peaks of over 100k dependency requests per second.
+
+ 3. Performance 
+     * in a microservices-based architecture, there is a need to performance test all the individual components of an     application — the microservice, API, database, web application and also the application as a whole. The performance tests of these individual components lay the foundation for the overall application performance.
+        * Tools:
+             * JMeter 
+                 * A java application designed to load test functional behavior and measure performance of an  application under test.
+We can run jmeter script on l&p environment under CI/CD pipeline 
      
   
