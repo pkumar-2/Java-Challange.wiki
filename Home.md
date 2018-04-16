@@ -50,7 +50,7 @@ The api automation have visibility to your feature, the cucumber features file h
  6. monitoring tool enabled to monitor applications behaviour
      * Amazon CloudWatch is a monitoring service for AWS cloud resources and the applications that run-on AWS.
 
-# Production Readiness Standaers:
+# Production Readiness Standers:
  1. Reliability,Stability,fault-tolerance,Cascade failure preventions
      * Netflix’s Hystrix library provides an implementation of the Circuit Breaker pattern: when we apply a circuit breaker to a method, Hystrix watches for failing calls to that method, and if failures build up to a threshold, Hystrix opens the circuit so that subsequent calls automatically fail. While the circuit is open, Hystrix redirects calls to the method, and they’re passed on to our specified fallback method.
 
