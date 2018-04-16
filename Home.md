@@ -33,8 +33,7 @@ The api automation have visibility to your feature, the cucumber features file h
      * Amazon CloudWatch is a monitoring service for AWS cloud resources and the applications that run-on AWS.
 
 # Production Readiness Standaers:
- 1. Scalability
- 2. Reliability,Stability,fault-tolerance,Cascade failure preventions
+ 1. Reliability,Stability,fault-tolerance,Cascade failure preventions
      * Netflix’s Hystrix library provides an implementation of the Circuit Breaker pattern: when we apply a circuit breaker to a method, Hystrix watches for failing calls to that method, and if failures build up to a threshold, Hystrix opens the circuit so that subsequent calls automatically fail. While the circuit is open, Hystrix redirects calls to the method, and they’re passed on to our specified fallback method.
 
      *  Spring Cloud Netflix Hystrix looks for any method annotated with the @HystrixCommand annotation, and wraps that method in a proxy connected to a circuit breaker so that Hystrix can monitor it. 
@@ -43,11 +42,12 @@ The api automation have visibility to your feature, the cucumber features file h
 
      * The Netflix API receives more than 1 billion incoming calls per day which in turn fans out to several billion outgoing calls (averaging a ratio of 1:6) to dozens of underlying subsystems with peaks of over 100k dependency requests per second.
 
- 3. Performance 
+ 2. Performance 
      * in a microservices-based architecture, there is a need to performance test all the individual components of an     application — the microservice, API, database, web application and also the application as a whole. The performance tests of these individual components lay the foundation for the overall application performance.
         * Tools:
              * JMeter 
                  * A java application designed to load test functional behavior and measure performance of an  application under test.
 We can run jmeter script on l&p environment under CI/CD pipeline 
      
-  
+  3. Scalability
+      * A production-ready microservice is scalable and performant. A scalable, performant microservice is one that is driven by efficiency, one that can not only handle a large number of tasks or requests at the same time, but can handle them efficiently and is prepared for tasks or requests to increase in the future.
